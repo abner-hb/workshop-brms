@@ -1,0 +1,129 @@
+---
+title: "An introduction to brms"
+author: "Abner Heredia-Bustos, CSCAR"
+---
+
+## About this workshop
+
+For R users who want an all-in-one package for regression modeling.
+
+We will learn about **brms**:[^cool-pengs]
+
+- Flexible and familiar syntax.
+- Interpretable summaries and diagnostics.
+- Accessible visualizations of model fits and results.
+
+[^cool-pengs]: Also about penguins.
+
+## Are there prerequisites?
+
+You **need** to know:
+
+- How functions, vectors, and data frames work in R.
+- The basics of linear regression.
+- What penguins are.
++ *Not* Bayesian statistics.
+
+## Workshop format
+
++ From 1:00 to 4:45 pm.
++ Breaks every 45 minutes.
++ A few slides for context and extra information.
++ A lot of hands-on coding and live demonstrations.
++ All materials will be available after the workshop ends.
+
+::: {.notes}
+This workshop runs from 1:00 to 4:45 pm, with breaks every 45 minutes. Right now I will use a few slides for context and extra information. But this is a WORKshop, so there will be plenty of hands-on coding and live demonstrations. All materials will be available after the workshop ends, so don't worry about copying these slides.
+:::
+
+## Tips for this workshop
+
++ Coding along with me is the best way to learn.
++ Ask questions at any time.
++ During exercises, interact with your peers.
+
+::: {.notes}
+Coding along with me is the best way to learn. If you just watch, you will not remember anything after you leave today. Feel free to ask questions at any time. Code can be confusing and mistakes are easy to make, but I'm here to help, so don't be afraid to interrupt me. During exercises, interact with your peers. We all struggle with computers, but it's easier if we can help each other.
+:::
+
+## What is CSCAR@ISR?
+
++ Full name: Consulting for Statistics, Computing and Analytics Research at the
+Institute for Social Research.
++ Guides and trains researchers in data collection, management, and analysis.
++ Also supports the use of technical software and advanced computing.
+
+::: {.notes}
+Before we start coding, let me tell you a little bit about the people behind this workshop: CSCAR@ISR.
+:::
+
+## CSCAR@ISR is here to help you
+
++ Free, one-hour consultations with full-time statistical consultants.
++ Active between 9 AM and 5 PM.
++ All of our scheduled appointments can be either remote or in-person.
+
+::: {.notes}
+All of our scheduled appointments can be either remote or in-person. So, if you
+live out of town, work in a different campus or just don't want to deal with
+bad weather, you can still ask CSCAR@ISR for help. But we much prefer to see
+you in person.
+:::
+
+## Contact CSCAR
+
++ Request a consultation fill [this form](https://forms.gle/6LK7GAko6qNoNpeP6).
+Or visit [cscar.isr.umich.edu/appointments/](cscar.isr.umich.edu/appointments/).
++ Email [cscar-isr-help@umich.edu](cscar-isr-help@umich.edu) to ask for help
+with simple questions.
++ Main hub at the Institute for Social Research 426 Thompson St Ann Arbor, MI 48106-1248.
++ Other hubs at the Departments of Statistics and Biostatistics.
+
+::: {.notes}
+There are several ways to contact CSCAR. You can request an appointment by
+filling this form. And you can email simple questions at this address. Our main
+hub is at 426 Thompson St Ann Arbor, MI 48106-1248. Other hubs at the
+Departments of Statistics and Biostatistics.
+:::
+
+## Who am I?
+
++ Abner Heredia-Bustos, a data science consultant at CSCAR@ISR.
++ I want to make coding as simple and effortless as possible...
++ ...which means learning it well from the beginning.
+
+::: {.notes}
+My name is Abner Heredia Bustos. I am a data science consultant at CSCAR@ISR.
+Apart from this, all you need to know is that, for me, coding is just a means
+to an end. So, I will try hard to make coding as simple and effortless as
+possible for you; but to achieve this you will need to put some effort in
+learning the basics.
+:::
+
+# Why do you want to learn brms?
+
+## What is `brms`?
+
+An R library for **b**ayesian **r**egression **m**odels
+using **S**tan:
+
++ Model: a mathematical description of an observed or hypothesized behavior.
++ Regression: a model that describes parameters as linear combinations of
+variables.
++ Bayesian: a model that uses Bayes' theorem to obtain likely values for some
+quantity of interest.
++ Stan: a probabilistic programming language for Bayesian modeling.
+
+## `brms` can do a lot
+
++ Linear regression.
++ Survival analysis.
++ Ordinal models.
++ Pairwise comparison
+
+`brms` can fit many types of models, including linear, robust linear, count
+data, survival, response times, ordinal, zero-inflated, hurdle, and even
+self-defined mixture models. It can also account for non-linear terms,
+auto-correlation structures, censoring and truncation, meta-analytic standard
+errors, and more. All these models come with good uncertainty measurements and
+with thorough diagnostics to evaluate model fit and parameter reliability.
