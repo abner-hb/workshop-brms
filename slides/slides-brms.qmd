@@ -1,23 +1,23 @@
 ---
 title: "An introduction to brms"
-author: "Abner Heredia-Bustos, CSCAR"
+author: "Abner Heredia-Bustos, CSCAR@ISR"
 ---
 
-## About this workshop
+# About this workshop
+
+## Goals for this workshop
 
 For R users who want an all-in-one package for regression modeling.
 
-We will learn about **brms**:[^cool-pengs]
+We will learn about **brms'**[^cool-pengs]:
 
 - Flexible and familiar syntax.
 - Interpretable summaries and diagnostics.
 - Accessible visualizations of model fits and results.
 
-[^cool-pengs]: Also about penguins.
+[^cool-pengs]: And about penguins.
 
-## Are there prerequisites?
-
-You **need** to know:
+## You **need** to know
 
 - How functions, vectors, and data frames work in R.
 - The basics of linear regression.
@@ -72,7 +72,7 @@ you in person.
 
 ## Contact CSCAR
 
-+ Request a consultation fill [this form](https://forms.gle/6LK7GAko6qNoNpeP6).
++ Request a consultation by filling [this form](https://forms.gle/6LK7GAko6qNoNpeP6).
 Or visit [cscar.isr.umich.edu/appointments/](cscar.isr.umich.edu/appointments/).
 + Email [cscar-isr-help@umich.edu](cscar-isr-help@umich.edu) to ask for help
 with simple questions.
@@ -114,16 +114,138 @@ variables.
 quantity of interest.
 + Stan: a probabilistic programming language for Bayesian modeling.
 
-## `brms` can do a lot
+## `brms` can fit many models
 
 + Linear regression.
++ Models for count data.
++ Non-linear models (like growth curves and differential equations).
 + Survival analysis.
 + Ordinal models.
-+ Pairwise comparison
++ Zero-inflated and hurdle models.
++ And more.
 
-`brms` can fit many types of models, including linear, robust linear, count
-data, survival, response times, ordinal, zero-inflated, hurdle, and even
-self-defined mixture models. It can also account for non-linear terms,
-auto-correlation structures, censoring and truncation, meta-analytic standard
-errors, and more. All these models come with good uncertainty measurements and
-with thorough diagnostics to evaluate model fit and parameter reliability.
+## `brms` is flexible
+
++ Non-linear covariates.
++ Auto-correlated residuals.
++ Censored or truncated observations
++ Meta-analytic standard errors
++ And more.
+
+::: {.notes}
+The models we just mentioned can account for [read table].
+:::
+
+## `brms` is loud and clear
+
++ Good uncertainty measurements for inferences.
++ Thorough diagnostics.
++ Clear summaries and visualizations.
+
+::: {.notes}
+Good uncertainty measurements for inferences. Thorough diagnostics to evaluate
+model fit and parameter reliability. Clear summaries and visualizations to
+explain results.
+:::
+
+# Let's start coding
+
+# Intermission: cooking with Bayes
+
+## Ingredients
+
++ Data $\bf{y}$, i.e., dependent and independent variables.
++ A model with parameters, aka a likelihood $\pi(\bf{y} \mid \theta)$.
++ Plausible values of parameters *before* seeing the data, aka prior
+distribution, $\pi(\theta)$.
+
+::: {.notes}
+All Bayesian models need the same ingredients: Data $\bf{y}$, which here
+include dependent and independent variables in a regression. A model with
+parameters, aka a likelihood, $\pi(\bf{y} \mid \theta)$ that describes how the
+variables in our data behave and relate to each other. Plausible values of
+parameters before seeing the data, aka prior distribution, $\pi(\theta)$. This
+prior distribution can condense previous empirical work or disregard absurd
+behaviors or relationships.
+:::
+
+## Dish and recipe
+
+We want a more accurate description of values for $\theta$---description known as posterior distribution $\pi(\theta \mid \bf{y})$. Bayes'
+~~recipe~~ theorem:
+
+$$
+\begin{align*}
+    \pi(\theta \mid \bf{y}) =
+        \frac{\pi(\theta) \times \pi(\bf{y} \mid \theta)}
+        {\text{A fancy constant}}.
+\end{align*}
+$$
+
+::: {.notes}
+We want a more accurate description of values for $\theta$. This updated
+description---the dish we want---is called posterior distribution and
+we can write it as $\pi(\theta \mid \bf{y})$. Bayes' theorem gives us the
+recipe:
+:::
+
+## How to use the recipe?
+
++ Do the math explicitly?
+  - No. The fancy constant is an incalculable integral.
++ Approximate with a simpler formula?
+  - Works sometimes but is often difficult and inaccurate.
++ Use Markov chain Monte Carlo to simulate a series of random values that
+approximate the posterior distribution?
+  - ...
+  - *What!?*
+
+## A fable with dice
+
++ Your friend Danny Ocean[^clooney] gifts you his favourite pair of loaded dice.
++ Does not explain how they work.
++ Which numbers are the good ones?
++ Roll these dice **many** times and record their results.
++ After many rolls, compute the frequencies of each number.
+
+[^clooney]: Not to be confused with George Clooney.
+
+
+::: {.notes}
+Imagine that your good friend Danny Ocean gifts you his favourite pair of loaded dice, but leaves before telling you how they work. How could you find out which numbers are the good ones? A simple solution is to roll these dice a whole lot of times and record the numbers you observe each time. With enough rolls, you will get a good description of how often each possible number appears with these dice.
+:::
+
+## MCMC is resembles loaded dice
+
+Bayesian computation uses fancy math to make (metaphorical) dice.
+
++ Get a random value for $\theta$.
++ Plug this into the numerator of Bayes' theorem.
++ Do math with the numerator to decide if value should be recorded.
++ Repeat many times.
++ Frequencies of all recorded values are the posterior
+distribution.
+
+# Back to coding `brms`
+
+::: {.notes}
+So far we know the ingredients and the recipe to cook our dish. Now all we need is a few details on how to use the knobs and buttons on our `brms` oven.
+:::
+
+## Posteriors of average weights
+
+![](../images/post-dist-peng1.png){#fig-post-peng1 fig-alt="Posterior distributions of average penguin weights" fig-align="center" width=80%}
+
+##
+
+![](../images/bill-len-assocs.png){#fig-bill-len-assocs fig-align="center" width=80%}
+
+::: {.notes}
+Purposely start with too few iterations to illustrate problems.
+:::
+
+## Fish caught
+
+![](../images/fish-hist.png){#fig-fish-hist fig-alt="A histogram of fish caught" fig-align="center" width=80%}
+
+# Thank you!
