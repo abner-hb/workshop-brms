@@ -14,7 +14,7 @@ options(brms.backend = "cmdstanr")
 
 Now that we can write `brms`'s syntax and read its output, we can brave more
 complicated models. Let us consider some data from park visitors, gathered by
-UCLA[^orig-pois]. In their words:
+UCLA. In their words:
 
 > The state wildlife biologists want to model how many fish are
 being caught by fishermen at a state park. Visitors are asked whether or not
@@ -22,8 +22,6 @@ they have a camper, how many people were in the group, were there children in
 the group and how many fish were caught. Some visitors do not fish, but there
 is no data on whether a person fished or not. Some visitors who did fish did
 not catch any fish [...][^ucla-data]
-
-[^orig-pois]: This data analysis is adapted from @burkner2025distmods.
 
 [^ucla-data]: From @ucla2026zinf. It is unclear if the data are real or
 simulated.
@@ -77,15 +75,17 @@ ggsave(
 
 [![A histogram of fish caught](./images/fish-hist.png){#fig-fish-hist fig-align="center" width=3.6in}](./images/fish-hist.png)
 
-It is reasonable to think that larger groups were more likely to catch more
-fish. Also, groups with campers likely stayed longer at the park, which would
-give them more time to fish. And children tend to dislike sitting in silence for
-long periods, so groups with more children may have fished less. These ideas
-suggest using a model that can associate the average number of caught fish to
-`persons`, `child`, and `camper`. We should also use a model that accounts for
-the fact that the number of fish caught is a non-negative integer. A Poisson
-regression is a relatively simple model that can fulfil both of these
-requirements[^poisson-fish].
+It is reasonable to think[^orig-pois] that larger groups were more likely to
+catch more fish. Also, groups with campers likely stayed longer at the park,
+which would give them more time to fish. And children tend to dislike sitting
+in silence for long periods, so groups with more children may have fished less.
+These ideas suggest using a model that associates the average number of
+caught fish to `persons`, `child`, and `camper`. We should also use a model
+that accounts for the fact that the number of fish caught is a non-negative
+integer. A Poisson regression is a relatively simple model that can fulfil both
+of these requirements[^poisson-fish].
+
+[^orig-pois]: This data analysis is adapted from @burkner2025distmods.
 
 [^poisson-fish]: ...and gets extra credit because "poisson" means "fish" in
 french.
@@ -99,15 +99,18 @@ with mean zero and standard deviation 1[^rescale-alternative].
 [^weak-inf-priors]: This type of priors are usually called "weakly-informative
 priors".
 
-[^rescale-alternative]: Another, uncommon approach is to rescale a prior distribution to match the scale of its corresponding variable.
+[^rescale-alternative]: Another, less common approach is to rescale a prior
+distribution to match the scale of its corresponding variable.
 
 ```{r standardize covariates}
 for (var_name in c("persons", "child")) {
   var_name_std <- paste0(var_name, "_std")
-  fisher_df[[var_name_std]] <- scale(
-    fisher_df[[var_name]],
-    center = TRUE,
-    scale = TRUE
+  fisher_df[[var_name_std]] <- as.vector(
+    scale(
+      fisher_df[[var_name]],
+      center = TRUE,
+      scale = TRUE
+    )
   )
 }
 ```
@@ -163,8 +166,8 @@ scale reduction factor on split chains (at convergence, Rhat = 1).
 ```
 
 Before we examine the coefficients, we can check if our model can replicate the
-overall pattern of fish caught. The function `pp_check()` can paint many types
-of plots to illustrate how well our models fit the data. It asks us to define a
+overall pattern of fish caught. The function `pp_check()` can convoke many types
+of plots that illustrate model fits. It asks us to define a
 model to evaluate and the `type` of evaluation we want. `type = "bars"`
 compares a barplot of the original data (shown as $y$ in clear blue) to the
 predictive intervals obtained from the random draws in our model (shown as $y_{rep}$ in dark blue).
@@ -278,7 +281,9 @@ zeroes in a vector:
 #| fig-width: 4
 #| fig-height: 3.8
 # Define a function that computes the proportion of zeroes
-prop_zeros <- function(y) mean(y == 0)
+prop_zeros <- function(y) {
+  return(mean(y == 0))
+}
 fisher_zinf_zeroes <- pp_check(
   object = fit_fisher_zinf,
   type = "stat",
@@ -289,9 +294,9 @@ fisher_zinf_zeroes <- pp_check(
     title = "Zero-inflated Poisson captures zeroes well",
     x = "Proportion of visitor groups that caught zero fish"
   ) +
-    coord_cartesian(xlim = c(0.3, 0.8)) +
-    theme_minimal() +
-    theme(legend.position = "bottom")
+  coord_cartesian(xlim = c(0.3, 0.8)) +
+  theme_minimal() +
+  theme(legend.position = "bottom")
 fisher_zinf_zeroes
 ```
 
