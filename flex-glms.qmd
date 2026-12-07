@@ -331,21 +331,21 @@ summary(fit_fisher_zinf, prob = 0.8)
 ```
  Family: zero_inflated_poisson
   Links: mu = log
-Formula: num_fish ~ persons + child + camper
+Formula: num_fish ~ persons_std + child_std + camper
    Data: fisher_df (Number of observations: 250)
   Draws: 4 chains, each with iter = 1000; warmup = 500; thin = 1;
          total post-warmup draws = 2000
 
 Regression Coefficients:
-          Estimate Est.Error l-80% CI u-80% CI Rhat Bulk_ESS Tail_ESS
-Intercept    -1.00      0.18    -1.23    -0.77 1.00     1425     1339
-persons       0.87      0.04     0.81     0.93 1.00     1309     1286
-child        -1.36      0.09    -1.47    -1.24 1.00     1287     1222
-camperyes     0.79      0.09     0.68     0.91 1.00     1677     1449
+            Estimate Est.Error l-80% CI u-80% CI Rhat Bulk_ESS Tail_ESS
+Intercept       0.29      0.12     0.13     0.44 1.00     1074     1047
+persons_std     0.97      0.05     0.90     1.03 1.00     1485     1263
+child_std      -1.15      0.08    -1.25    -1.04 1.00     1171     1106
+camperyes       0.79      0.09     0.67     0.91 1.01     1467      973
 
 Further Distributional Parameters:
    Estimate Est.Error l-80% CI u-80% CI Rhat Bulk_ESS Tail_ESS
-zi     0.41      0.04     0.35     0.47 1.00     1582     1243
+zi     0.41      0.05     0.35     0.47 1.00     1191     1143
 
 Draws were sampled using sample(hmc). For each parameter, Bulk_ESS
 and Tail_ESS are effective sample size measures, and Rhat is the potential
