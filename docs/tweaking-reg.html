@@ -478,7 +478,7 @@ window.Quarto = {
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> penguins</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>We now know that Bayesian models use clever math to draw a bunch of random values that describe the parameters of interest. <a href="#fig-post-peng1" class="quarto-xref">Figure&nbsp;<span>4.1</span></a> shows some colored histograms that represent the random draws—i.e., the posterior distributions—that <code>brms</code> got to describe each average penguin weight. The black dots are the estimated means of these histograms and the black bars around the black dots represent 95% <em>credibility</em> intervals of the average weights.</p>
+<p>We now know that Bayesian models use clever math to draw a bunch of random values that describe the parameters of interest. <a href="#fig-post-peng1" class="quarto-xref">Figure&nbsp;<span>4.1</span></a> shows some colored histograms that represent the random draws—i.e., the posterior distributions—that <code>brms</code> got to describe each average penguin weight. The black dots are the estimated means of these histograms and the black bars around the black dots represent 95% <em>credible</em> intervals of the average weights.</p>
 <div class="cell" data-layout-align="center">
 <details class="code-fold">
 <summary>Posteriors of average weights</summary>
@@ -614,7 +614,7 @@ scale reduction factor on split chains (at convergence, Rhat = 1).</code></pre>
 <span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="fig-bill-len-assocs" class="quarto-float quarto-figure quarto-figure-center anchored" width="5.5in" data-fig-align="center">
+<div id="fig-bill-len-assocs" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="5.5in">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-bill-len-assocs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="./images/bill-len-assocs.png"><img src="./images/bill-len-assocs.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:5.5in"></a>
@@ -709,7 +709,7 @@ scale reduction factor on split chains (at convergence, Rhat = 1).</code></pre>
 <span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(posterior_lines, <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>We can read the code above as “for each point of interest in <code>pred_grid</code>, we want <span class="math inline">\(600\)</span> draws from <code>fit_bill_len1</code>”. Omitting <code>ndraws</code> will ask <code>add_epred_draws()</code> to use all available draws in <code>fit_bill_len1</code>. Using more draws increases the precision of the plots we paint, but also the time it takes to draw them. 600 draws are usually precise and fast enough to plot and summarize results; we can use more draws when presenting the final results.</p>
-<p>Finally, we can combine <code>ggplot</code> with the <code>tidybayes</code> library to create a plot. <code>stat_lineribbon()</code> takes all the regression draws we saved in <code>posterior_lines</code> and, with some trickery, transforms them into a smooth plot. The thick lines represent the means and the shaded regions represent the credibility intervals of the average bill length at each weight.</p>
+<p>Finally, we can combine <code>ggplot</code> with the <code>tidybayes</code> library to create a plot. <code>stat_lineribbon()</code> takes all the regression draws we saved in <code>posterior_lines</code> and, with some trickery, transforms them into a smooth plot. The thick lines represent the means and the shaded regions represent the credible intervals of the average bill length at each weight.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Save average to return body mass to de-center body mass.</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>bm_kg_avg <span class="ot">&lt;-</span> <span class="fu">mean</span>(penguins<span class="sc">$</span>body_mass_kg, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
@@ -740,7 +740,7 @@ scale reduction factor on split chains (at convergence, Rhat = 1).</code></pre>
 <span id="cb17-27"><a href="#cb17-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">1</span></span>
 <span id="cb17-28"><a href="#cb17-28" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="fig-bill-len1-regline" class="quarto-float quarto-figure quarto-figure-center anchored" width="5.5in" data-fig-align="center">
+<div id="fig-bill-len1-regline" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="5.5in">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-bill-len1-regline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="./images/bill-len1-regline.png"><img src="./images/bill-len1-regline.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:5.5in"></a>
@@ -750,7 +750,7 @@ Figure&nbsp;4.3: Regression lines from penguin model
 </figcaption>
 </figure>
 </div>
-<p>In <code>stat_lineribbon()</code>, <code>point_interval</code> controls the type of estimates that the plot will show, with <code>"mean_qi"</code> referring to using a mean and quantiles for the credibility intervals. <code>.width</code> controls the quantiles we use to delineate the credibility intervals. Using <code>c(0.66, 0.9)</code> uses quantiles for 66% and 90% credibility.</p>
+<p>In <code>stat_lineribbon()</code>, <code>point_interval</code> controls the type of estimates that the plot will show, with <code>"mean_qi"</code> referring to using a mean and quantiles for the credible intervals. <code>.width</code> controls the quantiles we use to delineate the credible intervals. Using <code>c(0.66, 0.9)</code> uses quantiles for 66% and 90% credibility.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Plot epred lines instead of intervals</summary>

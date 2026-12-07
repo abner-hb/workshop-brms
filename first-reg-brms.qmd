@@ -106,7 +106,7 @@ The `Intercept` represents the average weight of our Adelie penguins, while
 averages of Chinstrap and Gentoo relative to Adelie. The column `Estimate`
 represents a clever guess of the values of the coefficients; `Est.Error`
 represents the margin of error of this guess; and `l-95% CI` and `u-95% CI`
-represent the limits of the *credibility* interval (similar to a *confidence*
+represent the limits of the *credible* interval (similar to a *confidence*
 interval), a range for the most plausible values of the coefficient.
 
 Based on these results, we estimate that both Adelie and Chinstrap weight

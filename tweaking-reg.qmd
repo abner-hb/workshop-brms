@@ -28,7 +28,7 @@ values that describe the parameters of interest. @fig-post-peng1 shows some
 colored histograms that represent the random draws---i.e., the posterior
 distributions---that `brms` got to describe each average penguin weight. The
 black dots are the estimated means of these histograms and the black bars
-around the black dots represent 95% *credibility* intervals of the average
+around the black dots represent 95% *credible* intervals of the average
 weights.
 
 ```{r peng1 posteriors}
@@ -432,7 +432,7 @@ Finally, we can combine `ggplot` with the `tidybayes` library to create a plot.
 `stat_lineribbon()` takes all the regression draws we saved in
 `posterior_lines` and, with some trickery, transforms them into a smooth plot.
 The thick lines represent the means and the shaded regions represent the
-credibility intervals of the average bill length at each weight.
+credible intervals of the average bill length at each weight.
 
 ```{r plot results from fit_bill_len1}
 #| warning: false
@@ -473,8 +473,8 @@ ggplot(
 
 In `stat_lineribbon()`, `point_interval` controls the type of estimates that
 the plot will show, with `"mean_qi"` referring to using a mean and quantiles
-for the credibility intervals. `.width` controls the quantiles we use to
-delineate the credibility intervals. Using `c(0.66, 0.9)` uses quantiles for
+for the credible intervals. `.width` controls the quantiles we use to
+delineate the credible intervals. Using `c(0.66, 0.9)` uses quantiles for
 66% and 90% credibility.
 
 
