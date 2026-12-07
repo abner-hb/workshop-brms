@@ -4,6 +4,7 @@ author: "Abner Heredia Bustos, CSCAR@ISR"
 format:
   revealjs:
     incremental: true
+    slide-number: "c"
 project:
   type: default
 ---
@@ -14,7 +15,7 @@ project:
 
 For R users who want an all-in-one package for regression modeling.
 
-We will learn about **brms'**[^cool-pengs]:
+We will learn about `brms`'[^cool-pengs]:
 
 - Flexible and familiar syntax.
 - Interpretable summaries and diagnostics.
@@ -31,14 +32,14 @@ We will learn about **brms'**[^cool-pengs]:
 
 ## Workshop format
 
-+ From 1:00 to 4:45 pm.
++ From 2 PM to 5 PM.
 + Breaks every 45 minutes.
 + A few slides for context and extra information.
 + A lot of hands-on coding and live demonstrations.
 + All materials will be available after the workshop ends.
 
 ::: {.notes}
-This workshop runs from 1:00 to 4:45 pm, with breaks every 45 minutes. Right now I will use a few slides for context and extra information. But this is a WORKshop, so there will be plenty of hands-on coding and live demonstrations. All materials will be available after the workshop ends, so don't worry about copying these slides.
+This workshop runs from 2 to 5 PM, with breaks every 45 minutes. Right now I will use a few slides for context and extra information. But this is a WORKshop, so there will be plenty of hands-on coding and live demonstrations. All materials will be available after the workshop ends, so don't worry about copying these slides.
 :::
 
 ## Tips for this workshop
@@ -48,7 +49,7 @@ This workshop runs from 1:00 to 4:45 pm, with breaks every 45 minutes. Right now
 + During exercises, interact with your peers.
 
 ::: {.notes}
-Coding along with me is the best way to learn. If you just watch, you will not remember anything after you leave today. Feel free to ask questions at any time. Code can be confusing and mistakes are easy to make, but I'm here to help, so don't be afraid to interrupt me. During exercises, interact with your peers. We all struggle with computers, but it's easier if we can help each other.
+Coding along with me is the best way to learn. If you just watch, you will not remember anything after you leave today. Feel free to ask questions at any time. Code can be confusing and mistakes are easy to make, but I'm here to help, so don't be afraid to interrupt me. During exercises, interact with your peers. Since we all struggle with computers, let us struggle together.
 :::
 
 ## What is CSCAR@ISR?
@@ -56,7 +57,7 @@ Coding along with me is the best way to learn. If you just watch, you will not r
 + Full name: Consulting for Statistics, Computing and Analytics Research at the
 Institute for Social Research.
 + Guides and trains researchers in data collection, management, and analysis.
-+ Also supports the use of technical software and advanced computing.
++ Supports the use of technical software and advanced computing.
 
 ::: {.notes}
 Before we start coding, let me tell you a little bit about the people behind this workshop: CSCAR@ISR.
@@ -105,7 +106,7 @@ possible for you; but to achieve this you will need to put some effort in
 learning the basics.
 :::
 
-# Why do you want to learn brms?
+# Why do you want to learn `brms`?
 
 ## What is `brms`?
 
