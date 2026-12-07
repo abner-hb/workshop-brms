@@ -5,6 +5,7 @@ format:
   revealjs:
     incremental: true
     slide-number: "c"
+    embed-resources: true
 project:
   type: default
 ---
@@ -243,11 +244,11 @@ is a few details on how to use the knobs and buttons on our `brms` oven.
 
 ## Posteriors of average weights
 
-![](../images/post-dist-peng1.png){#fig-post-peng1 fig-alt="Posterior distributions of average penguin weights" fig-align="center" width=80%}
+![](./images/post-dist-peng1.png){#fig-post-peng1 fig-alt="Posterior distributions of average penguin weights" fig-align="center" width=80%}
 
 ##
 
-![](../images/bill-len-assocs.png){#fig-bill-len-assocs fig-align="center" width=80%}
+![](./images/bill-len-assocs.png){#fig-bill-len-assocs fig-align="center" width=80%}
 
 ::: {.notes}
 Purposely start with too few iterations to illustrate problems.
@@ -255,14 +256,14 @@ Purposely start with too few iterations to illustrate problems.
 
 ## Fish caught
 
-![](../images/fish-hist.png){#fig-fish-hist fig-alt="A histogram of fish caught" fig-align="center" width=80%}
+![](./images/fish-hist.png){#fig-fish-hist fig-alt="A histogram of fish caught" fig-align="center" width=80%}
 
 ## Interpreting zero-inflated Poisson
 
-![](../images/cond-effs.png){#fig-cond-effs fig-alt="Grouped plots for conditional associations" fig-align="center" width=80%}
+![](./images/cond-effs.png){#fig-cond-effs fig-alt="Grouped plots for conditional associations" fig-align="center" width=80%}
 
 ## Interpreting zero-inflated covariate
 
-![](../images/child-zi-assoc.png){#fig-child-zi-assoc  fig-alt="Chances of not fishing by number of children" fig-align="center" width=80%}
+![](./images/child-zi-assoc.png){#fig-child-zi-assoc  fig-alt="Chances of not fishing by number of children" fig-align="center" width=80%}
 
 # Thank you!
