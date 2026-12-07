@@ -215,7 +215,7 @@ approximate the posterior distribution?
 Imagine that your good friend Danny Ocean gifts you his favourite pair of loaded dice, but leaves before telling you how they work. How could you find out which numbers are the good ones? A simple solution is to roll these dice a whole lot of times and record the numbers you observe each time. With enough rolls, you will get a good description of how often each possible number appears with these dice.
 :::
 
-## MCMC is resembles loaded dice
+## MCMC resembles loaded dice
 
 Bayesian computation uses fancy math to make (metaphorical) dice.
 
