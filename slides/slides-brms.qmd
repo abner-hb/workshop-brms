@@ -223,8 +223,7 @@ Bayesian computation uses fancy math to make (metaphorical) dice.
 + Plug this into the numerator of Bayes' theorem.
 + Do math with the numerator to decide if value should be recorded.
 + Repeat many times.
-+ Frequencies of all recorded values are the posterior
-distribution.
++ Recorded values are the posterior distribution.
 
 # Back to coding `brms`
 
