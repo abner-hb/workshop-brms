@@ -1,6 +1,11 @@
 ---
 title: "An introduction to brms"
-author: "Abner Heredia-Bustos, CSCAR@ISR"
+author: "Abner Heredia Bustos, CSCAR@ISR"
+format:
+  revealjs:
+    incremental: true
+project:
+  type: default
 ---
 
 # About this workshop
