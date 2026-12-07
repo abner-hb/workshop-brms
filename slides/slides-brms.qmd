@@ -248,4 +248,12 @@ Purposely start with too few iterations to illustrate problems.
 
 ![](../images/fish-hist.png){#fig-fish-hist fig-alt="A histogram of fish caught" fig-align="center" width=80%}
 
+## Interpreting zero-inflated Poisson
+
+![](../images/cond-effs.png){#fig-cond-effs fig-alt="Grouped plots for conditional associations" fig-align="center" width=80%}
+
+## Interpreting zero-inflated covariate
+
+![](../images/child-zi-assoc.png){#fig-child-zi-assoc  fig-alt="Chances of not fishing by number of children" fig-align="center" width=80%}
+
 # Thank you!

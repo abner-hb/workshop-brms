@@ -9,6 +9,7 @@ library(brms)
 library(tidybayes)
 library(bayesplot)
 library(gridExtra) # For grouping plots; optional
+library(grid) # For grouping plots; optional
 options(brms.backend = "cmdstanr")
 ```
 
@@ -180,7 +181,7 @@ fisher1_pred <- pp_check(
   object = fit_fisher1,
   type = "bars",
   ndraws = 600,
-  prob = 0.9 # for 90% credibility intervals
+  prob = 0.9 # for 90% credible intervals
 ) +
   coord_cartesian(xlim = c(0, 30)) +
   labs(
@@ -212,10 +213,12 @@ zeroes, and in trying to do so it is distorting our inferences.
 
 ## Handling excess zeroes
 
-Fortunately, `brms` can expand our model so it directly estimates the
+Fortunately, `brms` can expand our model so it directly infers the
 proportion of groups that did not fish at all. This expanded model is called
 "zero-inflated Poisson regression" because it inflates (i.e., adds more) zeroes
-to the basic Poisson regression. For now, we presume that all groups had the
+to the basic Poisson regression. Roughly put, this model combines a logistic regression for the chance of an *excess* zero with a Poisson regression for the number of fish caught, which can also be zero. Excess zeroes may occur for multiple reasons. But here we will presume that they are all due to groups that did *not* go fishing.
+
+For now, we presume that all groups had the
 same chance of going fishing. We do not change the default prior for the
 zero-inflation parameter, so the code to fit this zero-inflated regression is
 almost the same as before. The only change is that we now set the family to
@@ -315,14 +318,14 @@ ggsave(
 
 The figure above compares the observed proportion of zeroes (shown in navy
 blue) to the proportions predicted based on our model's random draws (shown in
-light blue). As this histogram shows, our zero-inflated poisson accurately
+light blue). As this histogram shows, our zero-inflated Poisson accurately
 predicts the proportion of zeroes.
 
 ## Interpreting Poisson
 
 Now we can examine the coefficients from our more accurate zero-inflated
 Poisson regression. To flaunt the flexibility of `brms`'s output, we switch the
-width of the credibility intervals to 80%:
+width of the credible intervals to 80%:
 
 ```{r summary zero inf poisson}
 summary(fit_fisher_zinf, prob = 0.8)
@@ -356,7 +359,7 @@ For mathy reasons, the regression coefficients are in the natural logarithm
 scale, which complicates their interpretation. So, instead of deciphering the
 table, we can call `conditional_effects()` to plot the modeled associations
 between each variable and the average number of fish. The plots below show the
-medians and **80%** credibility intervals of the posterior distributions of
+medians and **80%** credible intervals of the posterior distributions of
 average fish at each value of the corresponding independent variable. When a
 variable is *not* shown in a plot, we are fixing its value at either its
 average (for continuous variables) or its reference category (for categorical
@@ -374,7 +377,7 @@ conditional_effects(
   x = fit_fisher_zinf,
   method = "posterior_epred",
   effect = "persons_std",
-  prob = 0.8 # For 80% credibility intervals
+  prob = 0.8 # For 80% credible intervals
 )
 ```
 
@@ -418,6 +421,7 @@ person_assoc <- plot(
 # Children
 child_mean <- mean(fisher_df$child)
 child_sd <- sd(fisher_df$child)
+child_values <- sort(unique(na.omit(fisher_df$child)))
 child_assoc <- plot(
   conditional_effects(
     x = fit_fisher_zinf,
@@ -428,14 +432,14 @@ child_assoc <- plot(
   plot = FALSE
 )[[1]] +
   labs(
-    title = "Children caught fewer\nfish",
-    x = "Children",
+    title = "Grouos with children\ncaught fewer fish",
+    x = "Number of children",
     y = "Average number of fish caught"
   ) +
   scale_x_continuous(
-    name = "Number of persons",
-    breaks = (1:4 - child_mean) / child_sd, # adjust to your data range
-    labels = 1:4
+    name = "Number of children",
+    breaks = (child_values - child_mean) / child_sd, # adjust to your data range
+    labels = child_values
   ) +
   theme_bw()
 # Camper
@@ -455,9 +459,20 @@ camper_assoc <- plot(
   ) +
   theme_bw()
 # Arrange these plots in a single row
-cond_effs <- grid.arrange(
-  arrangeGrob(person_assoc, camper_assoc, child_assoc, ncol = 3),
-  nrow = 1
+caption <- textGrob(
+  paste(
+    "Shaded bands represent 80% credible intervals."
+  ),
+  x = 0,
+  hjust = 0,
+  gp = gpar(fontsize = 10, col = "grey30")
+)
+cond_effs <- arrangeGrob(
+  person_assoc,
+  camper_assoc,
+  child_assoc,
+  ncol = 3,
+  bottom = caption
 )
 plot(cond_effs)
 ```
@@ -485,9 +500,123 @@ zi     0.41      0.04     0.35     0.47 1.00     1582     1243
 ```
 
 In general, the parameter `zi` (short for "zero inflation") represents the
-probability of an observation being an *excess* zero. In our model, we can
-interpret `zi` as the probability of *not* going fishing. With our current
-credibility criterion, this probability is estimated to be between 35% and 47%.
+probability (between $0$ and $1$) of an observation being an *excess* zero. In
+our model, we can interpret `zi` as the probability of *not* going fishing.
+With our current credibility criterion, this probability is estimated to be
+between $35$% and $47$%.
+
+## Adding covariates to other parameters
+
+Our model above indicates that groups with children caught fewer fish on
+average. This may be, in part, because groups with children spend less time
+fishing. But it may also be because such groups were less likely to go fishing
+in the first place. With `brms`, it is easy to investigate this idea by allowing
+the zero-inflation parameter `zi` to depend on the number of children in each
+group.
+
+The biggest change is that the formula for our model now includes the zero-inflation parameter and its covariates.
+
+```{r formula for zinf2}
+zinf_w_covars_formula <- bf(
+  num_fish ~ persons_std + child_std + camper,
+  zi ~ child_std
+)
+```
+
+The priors do not *need* to change because `brms` automatically reapplies the same priors to all regression coefficients in both parts of the model
+
+
+```{r zero inflation with covariates}
+fit_fisher_zinf2 <- brm(
+  formula = zinf_w_covars_formula,
+  data = fisher_df,
+  family = zero_inflated_poisson(),
+  prior = prior_fisher1, # Reuse prior from before
+  chains = 4,
+  cores = 4,
+  iter = 1000,
+  warmup = 500
+)
+summary(fit_fisher_zinf2, prob = 0.8)
+```
+
+
+```
+ Family: zero_inflated_poisson
+  Links: mu = log; zi = logit
+Formula: num_fish ~ persons_std + child_std + camper
+         zi ~ child_std
+   Data: fisher_df (Number of observations: 250)
+  Draws: 4 chains, each with iter = 1000; warmup = 500; thin = 1;
+         total post-warmup draws = 2000
+
+Regression Coefficients:
+             Estimate Est.Error l-80% CI u-80% CI Rhat Bulk_ESS Tail_ESS
+Intercept        0.39      0.11     0.24     0.54 1.00     1491     1511
+zi_Intercept    -0.11      0.19    -0.36     0.13 1.00     1959     1517
+persons_std      0.99      0.06     0.92     1.06 1.00     1701     1243
+child_std       -0.99      0.08    -1.09    -0.89 1.00     1479     1410
+camperyes        0.77      0.09     0.65     0.89 1.00     1926     1254
+zi_child_std     1.04      0.23     0.75     1.34 1.00     2042     1271
+
+Draws were sampled using sample(hmc). For each parameter, Bulk_ESS
+and Tail_ESS are effective sample size measures, and Rhat is the potential
+scale reduction factor on split chains (at convergence, Rhat = 1).
+```
+
+The lonesome `zi` from before was replaced with `zi_Intercept` and `zi_child_std`. These parameters come from a logistic regression and are also difficult to interpret. So, we again prefer to use a plot:
+
+```{r plot cond effect of child_zi}
+#| code-fold: true
+#| code-summary: Plot for chance of not fishing by number of children
+#| warning: false
+#| fig-align: center
+#| fig-width: 3.6
+#| fig-height: 3
+child_zi_assoc <- plot(
+  conditional_effects(
+    x = fit_fisher_zinf2,
+    effects = "child_std",
+    dpar = "zi",
+    method = "posterior_epred",
+    prob = 0.8
+  ),
+  plot = FALSE
+)[[1]] +
+  labs(
+    title = "Groups with more children are less\nlikely to go fishing",
+    x = "Number of children",
+    y = "Probability of NOT fishing",
+    caption =  "With 80% credible intervals"
+  ) +
+  scale_x_continuous(
+    breaks = (child_values - child_mean) / child_sd,
+    labels = child_values
+  ) +
+  scale_y_continuous(
+    labels = scales::label_percent()
+  ) +
+  theme_bw()
+
+child_zi_assoc
+```
+
+```{r save child_zi_assoc}
+#| include: false
+#| eval: false
+ggsave(
+  filename = "images/child-zi-assoc.png",
+  plot = child_zi_assoc,
+  width = 3.6,
+  height = 3
+)
+```
+
+[![Chances of not fishing by number of children](./images/child-zi-assoc.png){#fig-child-zi-assoc fig-align="center" width=3.6in}](./images/child-zi-assoc.png)
+
+The interpretations of `Intercept`, `persons_std`, `child_std` are the same, and
+their values very similar to, our previous model, so I will not plot them again.
+
 
 <!--
 Note that we have to use
@@ -496,6 +625,7 @@ formulas in its arguments. This allows us to compute the rescaled parameters
 without having to write them manually.
 
 ```{r archive priors for fisher1}
+#| include: false
 # Calculate SD for each predictor
 sd_persons <- sd(fisher_df$persons)
 sd_child <- sd(fisher_df$child)
