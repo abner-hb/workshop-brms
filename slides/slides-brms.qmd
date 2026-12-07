@@ -208,17 +208,20 @@ approximate the posterior distribution?
 
 ## A fable with dice
 
-+ Your friend Danny Ocean[^clooney] gifts you his favourite pair of loaded dice.
++ Your friend "gambling" Marion gifts you his favourite pair of loaded dice.
 + Does not explain how they work.
 + Which numbers are the good ones?
 + Roll these dice **many** times and record their results.
 + After many rolls, compute the frequencies of each number.
 
-[^clooney]: Not to be confused with George Clooney.
-
 
 ::: {.notes}
-Imagine that your good friend Danny Ocean gifts you his favourite pair of loaded dice, but leaves before telling you how they work. How could you find out which numbers are the good ones? A simple solution is to roll these dice a whole lot of times and record the numbers you observe each time. With enough rolls, you will get a good description of how often each possible number appears with these dice.
+Imagine that your good friend "gambling" Marion gifts you their favourite pair
+of loaded dice, but leaves before telling you how they work. How could you find
+out which numbers are the good ones? A simple solution is to roll these dice a
+whole lot of times and record the numbers you observe each time. With enough
+rolls, you will get a good description of how often each possible number appears
+with these dice.
 :::
 
 ## MCMC resembles loaded dice
@@ -234,7 +237,8 @@ Bayesian computation uses fancy math to make (metaphorical) dice.
 # Back to coding `brms`
 
 ::: {.notes}
-So far we know the ingredients and the recipe to cook our dish. Now all we need is a few details on how to use the knobs and buttons on our `brms` oven.
+So far we know the ingredients and the recipe to cook our dish. Now all we need
+is a few details on how to use the knobs and buttons on our `brms` oven.
 :::
 
 ## Posteriors of average weights
