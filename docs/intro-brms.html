@@ -407,9 +407,9 @@ div.csl-indent {
   <li><a href="#installation" id="toc-installation" class="nav-link" data-scroll-target="#installation"><span class="header-section-number">1.2</span> Installation</a>
   <ul class="collapse">
   <li><a href="#c-toolchain" id="toc-c-toolchain" class="nav-link" data-scroll-target="#c-toolchain"><span class="header-section-number">1.2.1</span> C++ toolchain</a></li>
-  <li><a href="#default-version-of-brms" id="toc-default-version-of-brms" class="nav-link" data-scroll-target="#default-version-of-brms"><span class="header-section-number">1.2.2</span> Default version of brms</a></li>
-  <li><a href="#faster-brms-with-cmdstanr" id="toc-faster-brms-with-cmdstanr" class="nav-link" data-scroll-target="#faster-brms-with-cmdstanr"><span class="header-section-number">1.2.3</span> Faster brms with cmdstanr</a></li>
-  <li><a href="#other-helpful-packages" id="toc-other-helpful-packages" class="nav-link" data-scroll-target="#other-helpful-packages"><span class="header-section-number">1.2.4</span> Other helpful packages</a></li>
+  <li><a href="#default-version-of-brms" id="toc-default-version-of-brms" class="nav-link" data-scroll-target="#default-version-of-brms"><span class="header-section-number">1.2.2</span> Default version of <code>brms</code></a></li>
+  <li><a href="#other-helpful-packages" id="toc-other-helpful-packages" class="nav-link" data-scroll-target="#other-helpful-packages"><span class="header-section-number">1.2.3</span> Other helpful packages</a></li>
+  <li><a href="#faster-brms-with-cmdstanr" id="toc-faster-brms-with-cmdstanr" class="nav-link" data-scroll-target="#faster-brms-with-cmdstanr"><span class="header-section-number">1.2.4</span> Faster <code>brms</code> with <code>cmdstanr</code></a></li>
   </ul></li>
   </ul>
 </nav>
@@ -451,7 +451,15 @@ div.csl-indent {
 </section>
 <section id="installation" class="level2" data-number="1.2">
 <h2 data-number="1.2" class="anchored" data-anchor-id="installation"><span class="header-section-number">1.2</span> Installation</h2>
-<p>Making <code>brms</code> work in our computer requires some preparation. First, updating R to its latest version will help our libraries work better with each other and with R itself. Installing <code>brms</code> with an older version of R may work, but is likely to cause problems later. When we last checked, R version 4.6.2 was available</p>
+<p>Making <code>brms</code> work in our computer requires some preparation. The steps we will follow are:</p>
+<ol type="1">
+<li>Update R to its latest version. This will help our libraries work better with each other and with R itself. Installing <code>brms</code> with an older version of R may work, but is likely to cause problems later. When we last checked, R version 4.6.2 was available</li>
+<li>Install a C++ toolchain.</li>
+<li>Install <code>brms</code> library <em>after</em> the C++ toolchain.</li>
+<li>Install auxiliary packages to facilitate our workflow.</li>
+<li>Install <code>cmdstanr</code> for faster and more reliable models (<strong>optional but highly recommended</strong>).</li>
+</ol>
+<p>Details for steps 2 through 5 are shown below.</p>
 <section id="c-toolchain" class="level3" data-number="1.2.1">
 <h3 data-number="1.2.1" class="anchored" data-anchor-id="c-toolchain"><span class="header-section-number">1.2.1</span> C++ toolchain</h3>
 <p><code>brms</code> needs a C++ toolchain to translate R models into a more efficient machinespeak that runs in the background. Setting up this toolchain can take several minutes, but needs to be done only once.</p>
@@ -466,7 +474,7 @@ div.csl-indent {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Install toolchain before brms
+<span class="screen-reader-only">Warning</span>Install toolchain before <code>brms</code>
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -475,7 +483,7 @@ div.csl-indent {
 </div>
 </section>
 <section id="default-version-of-brms" class="level3" data-number="1.2.2">
-<h3 data-number="1.2.2" class="anchored" data-anchor-id="default-version-of-brms"><span class="header-section-number">1.2.2</span> Default version of brms</h3>
+<h3 data-number="1.2.2" class="anchored" data-anchor-id="default-version-of-brms"><span class="header-section-number">1.2.2</span> Default version of <code>brms</code></h3>
 <p>With our C++ toolchain ready, we can return to R and install <code>brms</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"brms"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -499,55 +507,55 @@ zBase          0.70      0.12     0.46     0.95 1.00      591     1080
 Trt1          -0.26      0.16    -0.58     0.05 1.00      699     1319
 zBase:Trt1     0.05      0.17    -0.29     0.38 1.00      681     1115</code></pre>
 </section>
-<section id="faster-brms-with-cmdstanr" class="level3" data-number="1.2.3">
-<h3 data-number="1.2.3" class="anchored" data-anchor-id="faster-brms-with-cmdstanr"><span class="header-section-number">1.2.3</span> Faster brms with cmdstanr</h3>
-<p>By default, <code>brms</code> interfaces with Stan in the background using <code>rstan</code> <span class="citation" data-cites="rstan_2026">(<a href="references.html#ref-rstan_2026" role="doc-biblioref">Stan Development Team 2026a</a>)</span>, which does not require any additional installation but is somewhat slow. An alternative is to use <code>cmdstanr</code> <span class="citation" data-cites="cmdstanr2025">(<a href="references.html#ref-cmdstanr2025" role="doc-biblioref">Gabry et al. 2025</a>)</span>, which needs to be installed separately but is much faster than <code>rstan</code>. Although tedious, the extra setup is well worth the effort.</p>
+<section id="other-helpful-packages" class="level3" data-number="1.2.3">
+<h3 data-number="1.2.3" class="anchored" data-anchor-id="other-helpful-packages"><span class="header-section-number">1.2.3</span> Other helpful packages</h3>
+<p>The steps above suffice to run all <code>brms</code> models. The packages shown below will facilitate summarizing and interpreting our results. Make sure to install all of them if you want to run all the code in these notes.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">pkgs =</span> <span class="fu">c</span>(</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"dplyr"</span>, <span class="co"># For handling data frames</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ggplot2"</span>, <span class="co"># For general plotting</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"tidybayes"</span>, <span class="co"># For easier handling of brms outputs</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"bayesplot"</span>, <span class="co"># For quick plots of brms outputs</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"gridExtra"</span>, <span class="co"># For grouping plots; optional</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"grid"</span> <span class="co"># For grouping plots; optional</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="faster-brms-with-cmdstanr" class="level3" data-number="1.2.4">
+<h3 data-number="1.2.4" class="anchored" data-anchor-id="faster-brms-with-cmdstanr"><span class="header-section-number">1.2.4</span> Faster <code>brms</code> with <code>cmdstanr</code></h3>
+<p>By default, <code>brms</code> interfaces with Stan in the background using <code>rstan</code> <span class="citation" data-cites="rstan_2026">(<a href="references.html#ref-rstan_2026" role="doc-biblioref">Stan Development Team 2026a</a>)</span>, which does not require any additional installation but is somewhat slow and, at least for me, breaks often. An alternative is to use <code>cmdstanr</code> <span class="citation" data-cites="cmdstanr2025">(<a href="references.html#ref-cmdstanr2025" role="doc-biblioref">Gabry et al. 2025</a>)</span>, which needs to be installed separately but is much faster than <code>rstan</code> and, at least for me, works reliably once installed. Although tedious, the extra setup is well worth the effort.</p>
 <p>To install <code>cmdstanr</code>, first download the package in R:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Run this in a fresh R session or after restarting your current session</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">pkgs =</span> <span class="st">"cmdstanr"</span>,</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">repos =</span> <span class="fu">c</span>(<span class="st">'https://stan-dev.r-universe.dev'</span>, <span class="fu">getOption</span>(<span class="st">"repos"</span>))</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Run this in a fresh R session or after restarting your current session</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">pkgs =</span> <span class="st">"cmdstanr"</span>,</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">repos =</span> <span class="fu">c</span>(<span class="st">'https://stan-dev.r-universe.dev'</span>, <span class="fu">getOption</span>(<span class="st">"repos"</span>))</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Verify that the C++ toolchain also works with <code>cmdstanr</code>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cmdstanr)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">check_cmdstan_toolchain</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cmdstanr)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">check_cmdstan_toolchain</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <pre><code>The C++ toolchain required for CmdStan is setup properly!</code></pre>
 <p>Now R can configure <code>cmdstanr</code> for us. This process can take a few minutes. Ignore all the weird messages that will appear; we care only about warnings and errors.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install_cmdstan</span>(<span class="at">cores =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install_cmdstan</span>(<span class="at">cores =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Finally, verify that <code>brms</code> can call <code>cmdstanr</code>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(brms)</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">brms.backend =</span> <span class="st">'cmdstanr'</span>) <span class="co"># This forces brms to use cmdstanr</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>fit1 <span class="ot">&lt;-</span> <span class="fu">brm</span>(</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  count <span class="sc">~</span> zAge <span class="sc">+</span> zBase <span class="sc">*</span> Trt <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> patient),</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> epilepsy,</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">family =</span> <span class="fu">poisson</span>()</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(brms)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">brms.backend =</span> <span class="st">'cmdstanr'</span>) <span class="co"># This forces brms to use cmdstanr</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>fit1 <span class="ot">&lt;-</span> <span class="fu">brm</span>(</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  count <span class="sc">~</span> zAge <span class="sc">+</span> zBase <span class="sc">*</span> Trt <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> patient),</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> epilepsy,</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">family =</span> <span class="fu">poisson</span>()</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>A successful model run means a successful installation.</p>
-</section>
-<section id="other-helpful-packages" class="level3" data-number="1.2.4">
-<h3 data-number="1.2.4" class="anchored" data-anchor-id="other-helpful-packages"><span class="header-section-number">1.2.4</span> Other helpful packages</h3>
-<p>The steps above suffice to run all <code>brms</code> models. The packages shown below will facilitate summarizing and interpreting our results. Make sure to install all of them if you want to run all the code in these notes.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">pkgs =</span> <span class="fu">c</span>(</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"dplyr"</span>, <span class="co"># For handling data frames</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ggplot2"</span>, <span class="co"># For general plotting</span></span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"tidybayes"</span>, <span class="co"># For easier handling of brms outputs</span></span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"bayesplot"</span>, <span class="co"># For quick plots of brms outputs</span></span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"gridExtra"</span>, <span class="co"># For grouping plots; optional</span></span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"grid"</span> <span class="co"># For grouping plots; optional</span></span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
