@@ -432,7 +432,7 @@ child_assoc <- plot(
   plot = FALSE
 )[[1]] +
   labs(
-    title = "Grouos with children\ncaught fewer fish",
+    title = "Groups with children\ncaught fewer fish",
     x = "Number of children",
     y = "Average number of fish caught"
   ) +
