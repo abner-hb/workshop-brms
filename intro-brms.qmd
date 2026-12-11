@@ -27,11 +27,18 @@ with other people even their models differ from ours.
 
 ## Installation
 
-Making `brms` work in our computer requires some preparation. First, updating
-R to its latest version will help our libraries work better with each other
-and with R itself. Installing `brms` with an older version of R may work, but
-is likely to cause problems later. When we last checked, R version 4.6.2 was
-available
+Making `brms` work in our computer requires some preparation. The steps we will follow are:
+
+1. Update R to its latest version. This will help our libraries work better with
+each other and with R itself. Installing `brms` with an older version of R may
+work, but is likely to cause problems later. When we last checked, R version
+4.6.2 was available
+2. Install a C++ toolchain.
+3. Install `brms` library *after* the C++ toolchain.
+4. Install auxiliary packages to facilitate our workflow.
+5. Install `cmdstanr` for faster and more reliable models (**optional but highly recommended**).
+
+Details for steps 2 through 5 are shown below.
 
 ### C++ toolchain
 
@@ -59,13 +66,13 @@ xcode-select --install
 ```
 
 ::: {.callout-warning}
-### Install toolchain before brms
+### Install toolchain before `brms`
 R would not complain if we installed `brms` *before* preparing the C++
 toolchain. But without the toolchain none of our models would run, so it is
 better to set it up in advance.
 :::
 
-### Default version of brms
+### Default version of `brms`
 
 With our C++ toolchain ready, we can return to R and install `brms`.
 
@@ -99,13 +106,32 @@ Trt1          -0.26      0.16    -0.58     0.05 1.00      699     1319
 zBase:Trt1     0.05      0.17    -0.29     0.38 1.00      681     1115
 ```
 
-### Faster brms with cmdstanr
+### Other helpful packages
+
+The steps above suffice to run all `brms` models. The packages shown below will facilitate summarizing and interpreting our results. Make sure to install all of them if you want to run all the code in these notes.
+
+```{r install other packages}
+#| eval: false
+install.packages(
+  pkgs = c(
+    "dplyr", # For handling data frames
+    "ggplot2", # For general plotting
+    "tidybayes", # For easier handling of brms outputs
+    "bayesplot", # For quick plots of brms outputs
+    "gridExtra", # For grouping plots; optional
+    "grid" # For grouping plots; optional
+  )
+)
+```
+
+### Faster `brms` with `cmdstanr`
 
 By default, `brms` interfaces with Stan in the background using `rstan`
 [@rstan_2026], which does not require any additional installation but is
-somewhat slow. An alternative is to use `cmdstanr` [@cmdstanr2025], which needs
-to be installed separately but is much faster than `rstan`. Although tedious,
-the extra setup is well worth the effort.
+somewhat slow and, at least for me, breaks often. An alternative is to use
+`cmdstanr` [@cmdstanr2025], which needs to be installed separately but is much
+faster than `rstan` and, at least for me, works reliably once installed.
+Although tedious, the extra setup is well worth the effort.
 
 To install `cmdstanr`, first download the package in R:
 
@@ -152,21 +178,3 @@ summary(fit1)
 ```
 
 A successful model run means a successful installation.
-
-### Other helpful packages
-
-The steps above suffice to run all `brms` models. The packages shown below will facilitate summarizing and interpreting our results. Make sure to install all of them if you want to run all the code in these notes.
-
-```{r install other packages}
-#| eval: false
-install.packages(
-  pkgs = c(
-    "dplyr", # For handling data frames
-    "ggplot2", # For general plotting
-    "tidybayes", # For easier handling of brms outputs
-    "bayesplot", # For quick plots of brms outputs
-    "gridExtra", # For grouping plots; optional
-    "grid" # For grouping plots; optional
-  )
-)
-```
