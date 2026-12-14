@@ -162,10 +162,15 @@ The C++ toolchain required for CmdStan is setup properly!
 
 Now R can configure `cmdstanr` for us. This process can take several minutes
 and will print weird code (actually compiled C++ code) in the console. This
-code is normal and you may safely ignore it. Watch out for security alerts,
-unexpected permission requests, or installation errors. I do not know enough
-to offer help with these issues, but you should address them before proceeding
-with the installation.
+code is normal and you may safely ignore it.
+
+::: {.callout-caution}
+### Stop for alerts
+Watch out for security alerts, unexpected permission requests, or installation
+errors. I do not know enough to offer help with these issues, but you should
+address them **before** proceeding with the installation.
+:::
+
 
 `install_cmdstan()` will download and install the latest release of CmdStan,
 which is the underlying interface that will process `brms`'s code.

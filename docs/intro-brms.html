@@ -540,7 +540,20 @@ zBase:Trt1     0.05      0.17    -0.29     0.38 1.00      681     1115</code></p
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">check_cmdstan_toolchain</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <pre><code>The C++ toolchain required for CmdStan is setup properly!</code></pre>
-<p>Now R can configure <code>cmdstanr</code> for us. This process can take several minutes and will print weird code (actually compiled C++ code) in the console. This code is normal and you may safely ignore it. Watch out for security alerts, unexpected permission requests, or installation errors. I do not know enough to offer help with these issues, but you should address them before proceeding with the installation.</p>
+<p>Now R can configure <code>cmdstanr</code> for us. This process can take several minutes and will print weird code (actually compiled C++ code) in the console. This code is normal and you may safely ignore it.</p>
+<div class="callout callout-style-simple callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Stop for alerts
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Watch out for security alerts, unexpected permission requests, or installation errors. I do not know enough to offer help with these issues, but you should address them <strong>before</strong> proceeding with the installation.</p>
+</div>
+</div>
 <p><code>install_cmdstan()</code> will download and install the latest release of CmdStan, which is the underlying interface that will process <code>brms</code>’s code.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install_cmdstan</span>(<span class="at">cores =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
