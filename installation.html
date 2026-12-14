@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Abner Heredia Bustos">
-<meta name="dcterms.date" content="2026-12-11">
+<meta name="dcterms.date" content="2026-12-14">
 
 <title>Installing brms – A tutorial for brms</title>
 <style>
@@ -4071,7 +4071,7 @@ vertical-align: -.125em;
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 11, 2026</p>
+      <p class="date">December 14, 2026</p>
     </div>
   </div>
   
@@ -4083,18 +4083,18 @@ vertical-align: -.125em;
 </header>
 
 
-<p>Making <code>brms</code> work in our computer requires some preparation. The steps we will follow are:</p>
+<p>Making <code>brms</code> work in our computer requires some preparation:</p>
 <ol type="1">
-<li>Update R to its latest version. This will help our libraries work better with each other and with R itself. Installing <code>brms</code> with an older version of R may work, but is likely to cause problems later. When we last checked, R version 4.6.2 was available</li>
+<li>Update R to its latest version. This will help our libraries work better with each other and with R itself. Installing <code>brms</code> with an older version of R may work, but is likely to cause problems later. R 4.6.2 is the recommended version for this workshop.</li>
 <li>Install a C++ toolchain.</li>
 <li>Install <code>brms</code> library <em>after</em> the C++ toolchain.</li>
 <li>Install auxiliary packages to facilitate our workflow.</li>
-<li>Install <code>cmdstanr</code> for faster and more reliable models (<strong>optional but highly recommended</strong>).</li>
+<li>Install <code>cmdstanr</code> for faster and more reliable models. This step is optional but <em>highly</em> recommended.</li>
 </ol>
-<p>Details for steps 2 through 5 are shown below.</p>
+<p>Details for steps 2 through 5 are shown below. Please note: <strong>participants using managed computers should follow their organization’s IT installation process</strong>.</p>
 <section id="c-toolchain" class="level2">
 <h2 class="anchored" data-anchor-id="c-toolchain">C++ toolchain</h2>
-<p><code>brms</code> needs a C++ toolchain to translate R models into a more efficient machinespeak that runs in the background. Setting up this toolchain can take several minutes, but needs to be done only once.</p>
+<p><code>brms</code> needs a C++ toolchain to translate R models into a more efficient machinespeak that runs in the background. Setting up this toolchain can take several minutes but needs to be done only once.</p>
 <p><strong>In Windows</strong>, the C++ toolchain comes with <em>RTools</em> 4.5. To check if this is already installed, go to R and run <code>devtools::find_rtools()</code> (you may need to first run <code>install.packages(&quot;devtools&quot;)</code>). To install RTools, go to <a href="https://cran.r-project.org/bin/windows/Rtools/rtools45/rtools.html">this website</a>. Here, download the <em>Rtools45 installer</em> and follow its instructions while keeping all the default choices.</p>
 <p><strong>In macOS</strong>, the C++ toolchain comes with <em>Xcode Command Line Tools</em>. First, go to the Terminal (open <code>Finder &gt; Applications &gt; Terminal</code>) and check if Xcode is already installed with</p>
 <pre><code>xcode-select --version</code></pre>
@@ -4157,7 +4157,7 @@ zBase:Trt1     0.05      0.17    -0.29     0.38 1.00      681     1115</code></p
 </section>
 <section id="faster-brms-with-cmdstanr" class="level2">
 <h2 class="anchored" data-anchor-id="faster-brms-with-cmdstanr">Faster <code>brms</code> with <code>cmdstanr</code></h2>
-<p>By default, <code>brms</code> interfaces with Stan in the background using <code>rstan</code> <span class="citation" data-cites="rstan_2026">(Stan Development Team 2026)</span>, which does not require any additional installation but is somewhat slow and, at least for me, breaks often. An alternative is to use <code>cmdstanr</code> <span class="citation" data-cites="cmdstanr2025">(Gabry et al. 2025)</span>, which needs to be installed separately but is much faster than <code>rstan</code> and, at least for me, works reliably once installed. Although tedious, the extra setup is well worth the effort.</p>
+<p>By default, <code>brms</code> interfaces with Stan in the background using <code>rstan</code> <span class="citation" data-cites="rstan_2026">(Stan Development Team 2026)</span>, which does not require any additional installation but is somewhat slow and, at least for me, breaks often. An <em>optional</em> alternative is to use <code>cmdstanr</code> <span class="citation" data-cites="cmdstanr2025">(Gabry et al. 2025)</span>, which needs to be installed separately but is much faster than <code>rstan</code> and, at least for me, works reliably once installed. Although tedious, the extra setup is well worth the effort.</p>
 <p>To install <code>cmdstanr</code>, first download the package in R:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Run this in a fresh R session or after restarting your current session</span></span>
@@ -4172,7 +4172,8 @@ zBase:Trt1     0.05      0.17    -0.29     0.38 1.00      681     1115</code></p
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">check_cmdstan_toolchain</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <pre><code>The C++ toolchain required for CmdStan is setup properly!</code></pre>
-<p>Now R can configure <code>cmdstanr</code> for us. This process can take a few minutes. Ignore all the weird messages that will appear; we care only about warnings and errors.</p>
+<p>Now R can configure <code>cmdstanr</code> for us. This process can take several minutes and will print weird code (actually compiled C++ code) in the console. This code is normal and you may safely ignore it. Watch out for security alerts, unexpected permission requests, or installation errors. I do not know enough to offer help with these issues, but you should address them before proceeding with the installation.</p>
+<p><code>install_cmdstan()</code> will download and install the latest release of CmdStan, which is the underlying interface that will process <code>brms</code>’s code.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install_cmdstan</span>(<span class="at">cores =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
