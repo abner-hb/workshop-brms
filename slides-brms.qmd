@@ -14,7 +14,7 @@ project:
 
 ## Goals for this workshop
 
-For R users who want an all-in-one package for regression modeling.
+For R users who want a most-in-one package for regression modeling.
 
 We will learn about `brms`'[^cool-pengs]:
 
@@ -43,16 +43,6 @@ We will learn about `brms`'[^cool-pengs]:
 This workshop runs from 2 to 5 PM, with breaks every 45 minutes. Right now I will use a few slides for context and extra information. But this is a WORKshop, so there will be plenty of hands-on coding and live demonstrations. All materials will be available after the workshop ends, so don't worry about copying these slides.
 :::
 
-## Tips for this workshop
-
-+ Coding along with me is the best way to learn.
-+ Ask questions at any time.
-+ During exercises, interact with your peers.
-
-::: {.notes}
-Coding along with me is the best way to learn. If you just watch, you will not remember anything after you leave today. Feel free to ask questions at any time. Code can be confusing and mistakes are easy to make, but I'm here to help, so don't be afraid to interrupt me. During exercises, interact with your peers. Since we all struggle with computers, let us struggle together.
-:::
-
 ## What is CSCAR@ISR?
 
 + Full name: Consulting for Statistics, Computing and Analytics Research at the
@@ -66,8 +56,8 @@ Before we start coding, let me tell you a little bit about the people behind thi
 
 ## CSCAR@ISR is here to help you
 
-+ Free, one-hour consultations with full-time statistical consultants.
-+ Active between 9 AM and 5 PM.
++ Free, one-hour consultations with data science consultants.
++ Active Monday through Friday, between 9 AM and 5 PM.
 + All of our scheduled appointments can be either remote or in-person.
 
 ::: {.notes}
@@ -84,7 +74,7 @@ Or visit [cscar.isr.umich.edu/appointments/](cscar.isr.umich.edu/appointments/).
 + Email [cscar-isr-help@umich.edu](cscar-isr-help@umich.edu) to ask for help
 with simple questions.
 + Main hub at the Institute for Social Research 426 Thompson St Ann Arbor, MI 48106-1248.
-+ Other hubs at the Departments of Statistics and Biostatistics.
++ Other hubs at the Departments of Statistics and of Biostatistics.
 
 ::: {.notes}
 There are several ways to contact CSCAR. You can request an appointment by
@@ -105,6 +95,16 @@ Apart from this, all you need to know is that, for me, coding is just a means
 to an end. So, I will try hard to make coding as simple and effortless as
 possible for you; but to achieve this you will need to put some effort in
 learning the basics.
+:::
+
+## Tips for this workshop
+
++ Coding along with me is the best way to learn.
++ Ask questions at any time.
++ During exercises, interact with your peers.
+
+::: {.notes}
+Coding along with me is the best way to learn. If you just watch, you will not remember anything after you leave today. Feel free to ask questions at any time. Code can be confusing and mistakes are easy to make, but I'm here to help, so don't be afraid to interrupt me. During exercises, interact with your peers. Since we all struggle with computers, let us struggle together.
 :::
 
 # Why do you want to learn `brms`?
@@ -209,7 +209,7 @@ approximate the posterior distribution?
 
 ## A fable with dice
 
-+ Your friend "gambling" Marion gifts you his favourite pair of loaded dice.
++ Your friend "gambling" Marion gifts you their favourite pair of loaded dice.
 + Does not explain how they work.
 + Which numbers are the good ones?
 + Roll these dice **many** times and record their results.
